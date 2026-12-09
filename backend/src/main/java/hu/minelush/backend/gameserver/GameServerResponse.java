@@ -5,15 +5,19 @@ public record GameServerResponse(
     String name,
     String description,
     String versionLabel,
-    String imageUrl
+    String imageUrl,
+    boolean online,
+    int players
     ) {
-    static GameServerResponse from(GameServer server) {
+    static GameServerResponse from(GameServer server, ServerStatus status) {
         return new GameServerResponse(
             server.getId(),
             server.getName(),
             server.getDescription(),
             server.getVersionLabel(),
-            server.getImageUrl()
+            server.getImageUrl(),
+            status.online(),
+            status.players()
         );
     }
 }

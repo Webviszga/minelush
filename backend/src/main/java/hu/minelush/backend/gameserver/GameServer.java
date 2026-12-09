@@ -15,6 +15,8 @@ public class GameServer {
     private String description;
     private String versionLabel;
     private String imageUrl;
+    private String host;
+    private Integer port;
     
     public Long getId() {
         return id;
@@ -30,6 +32,12 @@ public class GameServer {
     }
     public String getImageUrl() {
         return imageUrl;
+    }
+    public String getHost() {
+        return host;
+    }
+    public Integer getPort() {
+        return port;
     }
     
 }
