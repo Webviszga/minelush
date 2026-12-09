@@ -22,6 +22,8 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/auth")
 public class AuthController {
     public static final String SESSION_USER = "username";
+    public static final String SESSION_ROLE = "role";
+    public static final String ROLE_ADMIN = "ADMIN";
 
     private final String adminUsername;
     private final String adminPassword;
@@ -46,8 +48,11 @@ public class AuthController {
         if (old != null) {
             old.invalidate();
         }
-        httpRequest.getSession(true).setAttribute(SESSION_USER, adminUsername);
-        return new UserResponse(adminUsername, "ADMIN");
+        HttpSession session = httpRequest.getSession(true);
+        session.setAttribute(SESSION_USER, adminUsername);
+        // a szerepkört is a sessionbe tesszük, ezt nézi az AdminInterceptor
+        session.setAttribute(SESSION_ROLE, ROLE_ADMIN);
+        return new UserResponse(adminUsername, ROLE_ADMIN);
     }
 
     @GetMapping("/me")
@@ -55,7 +60,7 @@ public class AuthController {
         if (!(session.getAttribute(SESSION_USER) instanceof String username)) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Nincs bejelentkezve.");
         }
-        return new UserResponse(username, "ADMIN");
+        return new UserResponse(username, (String) session.getAttribute(SESSION_ROLE));
     }
 
     @PostMapping("/logout")

@@ -53,6 +53,8 @@ A gyökérben lévő `.env` fájlban vannak. Mintának ott a `.env.example`.
 | `DB_HOST` | Az adatbázis címe (a backend használja) | `localhost` |
 | `DB_PORT` | Az adatbázis portja (a backend használja) | `5432` |
 | `BACKEND_URL` | Hova továbbítja a frontend az /api kéréseket | `http://localhost:8090` |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | Ideiglenes admin belépés | `admin` / `admin` |
+| `IP_HASH_SALT` | Só az IP-címek hash-eléséhez (partner jelentkezések spam limitje) | `minelush-dev-salt` |
 
 ## Első indítás
 
